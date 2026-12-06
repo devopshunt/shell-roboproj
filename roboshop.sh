@@ -9,6 +9,7 @@ for instance in $@
 do 
       echo "Launching instance: $instance"
       INSTANCE_ID=$(aws ec2 describe-instances \
+          --instance-ids "$INSTANCE_ID" \
           --image-id ami-0055977a6e828a4f4 \
           --instance-type t3.micro \
           --security-group "roboshop-common" "roboshop-$insance" \
@@ -19,13 +20,13 @@ do
       echo "Instance ID: $INSTANCE_ID"
 
       if [ $instance == "frontend" ] ; then
-         IP=$(aws ec2 describe-instance --instance-ids $INSTANCE_ID \
+         IP=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID \
            --query 'Reservations[*].Instance[*].PublicIpAddress' \
            --output text
          )
          R53_RECORD="$instance.$DOMAIN_NAME"
       else
-        IP=$(aws ec2 describe-instance --instance-ids $INSTANCE_ID \
+        IP=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID \
            --query 'Reservations[*].Instance[*].PrivateIpAddress' \
            --output text
          )

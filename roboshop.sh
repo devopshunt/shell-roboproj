@@ -8,15 +8,22 @@ DOMAIN_NAME="devopshunt.online"
 for instance in $@
 do 
       echo "Launching instance: $instance"
-      INSTANCE_ID=$(aws ec2 describe-instances \
-          --instance-ids "$INSTANCE_ID" \
-          --image-id ami-0055977a6e828a4f4 \
-          --instance-type t3.micro \
-          --security-group "roboshop-common" "roboshop-$insance" \
-          --tag-specifications "ResourceType=instance,Tags=[{key=name,Value=roboshop-$instance}]" \
-          --query 'Instances[0],InstanceId' \
-          --output text
-      )
+      INSTANCE_ID=$(aws ec2 run-instances \
+            --image-id "$AMI_ID" \
+            --instance-type t3.micro \
+            --security-group-ids sg-xxxxxxxx \
+            --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
+            --query 'Instances[0].InstanceId' \
+            --output text)
+    #   INSTANCE_ID=$(aws ec2 describe-instances \
+    #       --instance-ids "$INSTANCE_ID" \
+    #       --image-id ami-0055977a6e828a4f4 \
+    #       --instance-type t3.micro \
+    #       --security-group "roboshop-common" "roboshop-$insance" \
+    #       --tag-specifications "ResourceType=instance,Tags=[{key=name,Value=roboshop-$instance}]" \
+    #       --query 'Instances[0],InstanceId' \
+    #       --output text
+    
       echo "Instance ID: $INSTANCE_ID"
 
       if [ $instance == "frontend" ] ; then

@@ -11,7 +11,7 @@ do
       INSTANCE_ID=$(aws ec2 run-instances \
             --image-id "$AMI_ID" \
             --instance-type t3.micro \
-            --security-group-ids sg-xxxxxxxx \
+            --security-groups roboshop-common roboshop-mongodb \
             --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
             --query 'Instances[0].InstanceId' \
             --output text)
@@ -19,7 +19,7 @@ do
     #       --instance-ids "$INSTANCE_ID" \
     #       --image-id ami-0055977a6e828a4f4 \
     #       --instance-type t3.micro \
-    #       --security-group "roboshop-common" "roboshop-$insance" \
+    #       --security-group "roboshop-common" "roboshop-$instance" \
     #       --tag-specifications "ResourceType=instance,Tags=[{key=name,Value=roboshop-$instance}]" \
     #       --query 'Instances[0],InstanceId' \
     #       --output text

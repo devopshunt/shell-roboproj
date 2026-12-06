@@ -8,7 +8,7 @@ DOMAIN_NAME="devopshunt.online"
 for instance in $@
 do 
       echo "Launching instance: $instance"
-      INSTANCE_ID=$(aws ec2 run-instances \
+      INSTANCE_ID=$(aws ec2 describe-instances \
           --image-id ami-0055977a6e828a4f4 \
           --instance-type t3.micro \
           --security-group "roboshop-common" "roboshop-$insance" \

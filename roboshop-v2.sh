@@ -19,7 +19,8 @@ fi
 ACTION=$1
 shift # First arguement will be executed and removed#
 
-if [ "$ACTION" != "create" ] && [ "$ACTION" != "delete"]; then
+#if [ "$ACTION" != "create" ] && [ "$ACTION" != "delete"]; then #
+   if [ "$ACTION" != "create" ] && [ "$ACTION" != "delete" ]; then
    echo -e "$R ERROR:: First arguement must be either create or delete $N"
    echo "USAGE: $0 [create/delete] [instance1] [instance2...]"
    exit 1
@@ -32,13 +33,13 @@ fi
 
 get_instance_id() {
     name=$1
-    aws ec2 describe instances --filters "Name=tag:Name,Values=roboshop-$name" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text
+    aws ec2 describe-instances --filters "Name=tag:Name,Values=roboshop-$name" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text
 }
 
 
-for instance in $@
+for instance in "$@"
 do
-    INSTANCE_ID=$(get_instance_id $instance)
+    INSTANCE_ID=$(get_instance_id "$instance")
     if [ "$ACTION" == "create" ]; then
        if [ "$INSTANCE_ID" == "None" ]; then
           echo -e "Launching Instance: roboshop-$instance"

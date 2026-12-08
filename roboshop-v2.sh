@@ -56,7 +56,7 @@ do
     else
             echo "roboshop-$instance already running: $INSTANCE_ID"
         fi 
-        
+
   ### UPDATE R53 RECORD #####        
         if [ $instance == "frontend" ] ; then
          IP=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID \
@@ -98,7 +98,13 @@ do
     '
 
            echo -e "Updated R53 RECORD FOR: $instance"
-         
-    fi                
+else           
+    if [$INSTANCE_ID == "None"]; then
+       echo "$instance already destroyed, nothing to proceed ...."
+    else 
+       aws ec2 terminate-instances --instance-ids $INSTANCE_ID
+       echo "Terminating INstance: $instance"
+    fi     
+fi                
 
 done 

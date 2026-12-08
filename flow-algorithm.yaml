@@ -1,0 +1,11 @@
+Validate the input, number of inputs
+Validate the first arg, should be either Create/Delete
+Loop through the arguments
+get the instance_id
+For Instance Creation
+    Check if instance_id is none, means instance not created we will create instance
+    If instance_id is not none, means that instance is already running
+    Update the R53 Records
+For Instance Deletion
+    Check if the instance_id is none, already destroyed
+    If instance_id is not none let destroy     

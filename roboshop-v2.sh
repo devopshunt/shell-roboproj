@@ -104,7 +104,6 @@ else
     else 
        aws ec2 terminate-instances --instance-ids $INSTANCE_ID
        echo "Terminating INstance: $instance"
-    fi     
-fi                
+    fi                    
 
 done 

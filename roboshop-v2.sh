@@ -1,0 +1,58 @@
+#!/bin/bash
+
+
+AMI_ID="ami-0055977a6e828a4f4"
+ZONE_ID="Z0397555DN4IR1I79N9L"
+DOMAIN_NAME="devopshunt.online"
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
+
+### VALIDATION #####
+if [ $# -lt 2 ] ; then
+   echo -e "$R ERROR:: Atleast 2 arguements required $N"
+   echo "USAGE: $0 [ create/delete] [instance1] [instance2...]"
+   exit 1
+fi
+
+ACTION=$1
+shift # First arguement will be executed and removed#
+
+if [ "$ACTION" != "create" ] && [ "$ACTION" != "delete"]; then
+   echo -e "$R ERROR:: First arguement must be either create or delete $N"
+   echo "USAGE: $0 [create/delete] [instance1] [instance2...]"
+   exit 1
+fi
+
+#### aws ec2 describe instances --filters "Name=tag:Name,Value=INSTANCE NAME" "Name=instance-state-name,Values=running"
+
+
+#### aws ec2 describe instances --filters "Name=tag:Name,Value=INSTANCE NAME" "Name=instance-state-name,Values=running" --query "Reservations[0].Instance[0].InstanceId" --output text #####
+
+get_instance_id() {
+    name=$1
+    aws ec2 describe instances --filters "Name=tag:Name,Values=roboshop-$name" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text
+}
+
+
+for instance in $@
+do
+    INSTANCE_ID=$(get_instance_id $instance)
+    if [ "$ACTION" == "create" ]; then
+       if [ $INSTANCE_ID == "None"]; then
+          echo -e "Launching INstance: roboshop-$instance"
+          INSTANCE_ID=$(aws ec2 run-instances \
+            --image-id "$AMI_ID" \
+            --instance-type t3.micro \
+            --security-groups roboshop-common \
+            --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
+            --query 'Instances[0].InstanceId' \
+            --output text)
+            echo -e "Launched Instance: $INSTANCE_ID"
+    else
+            echo "roboshop-$instance already running: $INSTANCE_ID"
+        fi    
+    fi                
+
+done 

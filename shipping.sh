@@ -62,6 +62,7 @@ unzip /tmp/shipping.zip &>> $LOGS_FILE
 VALIDATE $? "Download and extract shipping folder"
 
 mvn clean package  &>> $LOGS_FILE
+mv target/shipping-1.0.jar shipping.jar & >> $LOGS_FILE
 VALIDATE $? "Installing the dependencies"
 
 cp $SCRIPT_DIR/shipping.service /etc/systemd/system/shipping.service

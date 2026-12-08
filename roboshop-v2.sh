@@ -52,7 +52,12 @@ do
             --output text)
             echo -e "Launched Instance: $INSTANCE_ID"
 
-    ### UPDATE R53 RECORD #####        
+    
+    else
+            echo "roboshop-$instance already running: $INSTANCE_ID"
+        fi 
+        
+  ### UPDATE R53 RECORD #####        
         if [ $instance == "frontend" ] ; then
          IP=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID \
            --query 'Reservations[*].Instances[*].PublicIpAddress' \
@@ -93,10 +98,7 @@ do
     '
 
            echo -e "Updated R53 RECORD FOR: $instance"
-
-    else
-            echo "roboshop-$instance already running: $INSTANCE_ID"
-        fi    
+         
     fi                
 
 done 
